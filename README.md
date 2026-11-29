@@ -1,2 +1,6 @@
-# omabook-homeassistant
-Home Assistant integration for an Omabook hub: its health and your reading, read-only
+# Omabook for Home Assistant
+
+A planned [Home Assistant](https://www.home-assistant.io/) integration that shows the health of an
+[Omabook](https://github.com/jellespijker/omabook) hub and your reading, read-only.
+
+Nothing is implemented yet.
