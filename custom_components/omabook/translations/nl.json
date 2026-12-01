@@ -1,0 +1,181 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Omabook-hub",
+        "description": "Het adres van de eigen ssh-server van je Omabook-hub, zoals je gekoppelde computers die bereiken.",
+        "data": {
+          "host": "Host",
+          "port": "Poort",
+          "username": "Gebruiker"
+        },
+        "data_description": {
+          "host": "De hostnaam of het IP-adres van de hub.",
+          "port": "2222 voor de container van de hub, meestal 22 voor een hub op je eigen ssh-server.",
+          "username": "De gebruiker waaronder de hub draait: omabook in de container."
+        }
+      },
+      "key": {
+        "title": "Voeg Home Assistant toe als waarnemer",
+        "description": "Voer op een computer die aan de hub gekoppeld is dit uit, met de naam van de bibliotheek waarvan Home Assistant het lezen mag tonen:\n\n```\nomabook hub observer add \"{public_key}\" --library Books\n```\n\nZet er `--titles` achter om ook boektitels en het omslag van het huidige boek te versturen. Home Assistant bewaart geschiedenis, dus eenmaal verstuurde titels blijven daar staan.\n\nDe opdracht toont de vingerafdruk van de ssh-hostsleutel van de hub. Plak die hieronder en verstuur. Houd dit venster tot dan open: als je het sluit, wordt deze sleutel weggegooid.",
+        "data": {
+          "fingerprint": "Vingerafdruk van de hostsleutel die de opdracht toont"
+        },
+        "data_description": {
+          "fingerprint": "Een regel zoals ssh-ed25519 SHA256:... Je mag alle regels plakken die de opdracht toonde. Alleen een hub met deze hostsleutel wordt vertrouwd."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Vertrouw de hub opnieuw",
+        "description": "Home Assistant vraagt niets meer aan de hub op {host}. De vastgelegde hostsleutel is `{host_key}`.\n\n**Is de hostsleutel veranderd** en verwachtte je dat niet, dan antwoordt er misschien iemand anders in plaats van de hub. Vraag aan de hub zelf wat zijn hostsleutel is, met `ssh-keygen -lf` op zijn openbare hostsleutel (voor de container van de hub: `docker compose exec hub ssh-keygen -lf /var/lib/omabook-hub/ssh/ssh_host_ed25519_key.pub`). Plak die vingerafdruk alleen als je weet waarom de sleutel veranderd is.\n\n**Is de sleutel geweigerd**, voeg Home Assistant dan op een gekoppelde computer opnieuw toe, met de naam van je bibliotheek, en met `--titles` als je titels wilt (de opdracht stelt beide opnieuw in):\n\n```\nomabook hub observer add \"{public_key}\" --library Books\n```\n\nVerstuur daarna, met een leeg veld als de hostsleutel dezelfde is gebleven.",
+        "data": {
+          "fingerprint": "Nieuwe vingerafdruk van de hostsleutel (leeg houdt de vastgelegde)"
+        },
+        "data_description": {
+          "fingerprint": "Alleen invullen als de hostsleutel van de hub veranderd is: de nieuwe vingerafdruk, zoals de hub zelf of omabook hub observer add die toont."
+        }
+      },
+      "reconfigure": {
+        "title": "Wijzig het adres van de hub",
+        "description": "Home Assistant houdt zijn sleutel. De hub op het nieuwe adres moet de vastgelegde hostsleutel `{host_key}` tonen, tenzij je een andere vingerafdruk plakt die `omabook hub observer add` toonde.\n\nDe openbare sleutel van Home Assistant:\n\n```\n{public_key}\n```",
+        "data": {
+          "host": "Host",
+          "port": "Poort",
+          "username": "Gebruiker",
+          "fingerprint": "Nieuwe vingerafdruk van de hostsleutel (leeg houdt de vastgelegde)"
+        },
+        "data_description": {
+          "host": "De hostnaam of het IP-adres van de hub.",
+          "port": "2222 voor de container van de hub, meestal 22 voor een hub op je eigen ssh-server.",
+          "username": "De gebruiker waaronder de hub draait: omabook in de container.",
+          "fingerprint": "Alleen invullen als de hostsleutel van de hub veranderd is: de nieuwe vingerafdruk, zoals de hub zelf of omabook hub observer add die toont."
+        }
+      }
+    },
+    "error": {
+      "bad_answer": "De server antwoordde niet met een Omabook-rapport. Controleer of adres, poort en gebruiker die van de hub zijn.",
+      "bad_input": "De hub ontving het verzoek niet op tijd of nam het niet aan. Probeer het opnieuw.",
+      "busy": "De hub beantwoordt deze sleutel al. Probeer het over een minuut opnieuw.",
+      "cannot_connect": "Kan daar geen verbinding maken met een ssh-server. Controleer het adres, de poort en of de hub draait.",
+      "host_key_changed": "De hostsleutel van de hub is veranderd.",
+      "host_key_mismatch": "De hostsleutel van de server heeft die vingerafdruk niet, dus er is niets naar verstuurd. Controleer het adres en de vingerafdruk.",
+      "invalid_fingerprint": "Geen vingerafdruk gevonden. Die begint met SHA256: en heeft daarna 43 tekens.",
+      "invalid_host": "Vul een hostnaam of IP-adres in, zonder gebruiker, poort of pad.",
+      "invalid_username": "Vul de naam van de gebruiker in, zonder spaties.",
+      "key_refused": "De ssh-server van de hub weigerde de sleutel van Home Assistant. Voeg die toe met omabook hub observer add. Een hub waarvan ssh clients zonder sleutel binnenlaat (Tailscale SSH) neemt geen waarnemer aan.",
+      "newer_report": "De hub stuurt een nieuwer rapport dan deze integratie leest. Werk de integratie bij.",
+      "not_an_observer": "De hub kent deze sleutel niet (meer) als waarnemer. Voeg die toe met omabook hub observer add.",
+      "only_report": "De hub weigerde wat er via ssh gevraagd werd. Controleer of deze sleutel als waarnemer is toegevoegd en nergens anders voor dient.",
+      "own_fingerprint": "Dat is de vingerafdruk van de eigen sleutel van Home Assistant. Plak de vingerafdruk van de hostsleutel, die verderop staat.",
+      "refused": "De hub weigerde te antwoorden. Werk deze integratie en de hub bij.",
+      "too_often": "De hub is te vaak iets gevraagd. Probeer het over een minuut opnieuw.",
+      "unavailable": "De hub kon zijn rapport niet maken. Controleer de hub en probeer het opnieuw."
+    },
+    "abort": {
+      "already_configured": "Deze hub is al ingesteld.",
+      "reauth_successful": "De hub wordt weer vertrouwd.",
+      "reconfigure_successful": "Het adres van de hub is opgeslagen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Minuten tussen rapporten"
+        },
+        "data_description": {
+          "scan_interval": "Van 1 tot 60. De cijfers van de hub kunnen 30 seconden oud zijn."
+        }
+      }
+    }
+  },
+  "issues": {
+    "newer_report": {
+      "title": "Werk de Omabook-integratie bij",
+      "description": "De hub stuurt rapportversie {version}; deze integratie leest versie {known}. De entiteiten zijn niet beschikbaar tot de integratie is bijgewerkt."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "hub_status": {
+        "name": "Status van de hub",
+        "state": {
+          "running": "Actief",
+          "down": "Uit",
+          "not-answering": "Antwoordt niet",
+          "other": "Anders"
+        }
+      },
+      "hub_version": {
+        "name": "Versie van de hub"
+      },
+      "report_time": {
+        "name": "Tijd van het rapport"
+      },
+      "work_state": {
+        "name": "Achtergrondwerk",
+        "state": {
+          "idle": "Niets te doen",
+          "running": "Bezig",
+          "unavailable": "Geen model beschikbaar",
+          "other": "Anders"
+        }
+      },
+      "work_progress": {
+        "name": "Voortgang van het werk"
+      },
+      "books_waiting": {
+        "name": "Wachtende boeken"
+      },
+      "recent_failures": {
+        "name": "Recente mislukkingen"
+      },
+      "last_snapshot": {
+        "name": "Laatste momentopname"
+      },
+      "current_book": {
+        "name": "Huidig boek"
+      },
+      "reading_progress": {
+        "name": "Leesvoortgang"
+      },
+      "last_read": {
+        "name": "Laatst gelezen"
+      },
+      "books_being_read": {
+        "name": "Boeken in lezing"
+      },
+      "reading_time_today": {
+        "name": "Leestijd vandaag"
+      },
+      "reading_time_year": {
+        "name": "Leestijd dit jaar"
+      },
+      "reading_streak": {
+        "name": "Dagen achtereen gelezen"
+      },
+      "longest_reading_streak": {
+        "name": "Langste leesreeks"
+      },
+      "books_finished_year": {
+        "name": "Boeken uitgelezen dit jaar"
+      },
+      "reading_goal": {
+        "name": "Voortgang van het leesdoel"
+      }
+    },
+    "binary_sensor": {
+      "backup_problem": {
+        "name": "Probleem met back-up"
+      },
+      "backups_set_up": {
+        "name": "Back-ups ingesteld"
+      }
+    },
+    "image": {
+      "current_cover": {
+        "name": "Huidig omslag"
+      }
+    }
+  }
+}

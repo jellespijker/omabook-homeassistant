@@ -1,0 +1,181 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Omabook hub",
+        "description": "The address of your Omabook hub's own ssh server, as your linked computers reach it.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "username": "User"
+        },
+        "data_description": {
+          "host": "The hub's host name or IP address.",
+          "port": "2222 for the hub's container, usually 22 for a hub on your own ssh server.",
+          "username": "The user the hub runs as: omabook in the container."
+        }
+      },
+      "key": {
+        "title": "Add Home Assistant as an observer",
+        "description": "On a computer linked to the hub, run this, with the name of the library whose reading Home Assistant may show:\n\n```\nomabook hub observer add \"{public_key}\" --library Books\n```\n\nAdd `--titles` at the end to also send book titles and the current book's cover. Home Assistant keeps history, so titles sent once stay there.\n\nThe command prints the hub's ssh host key fingerprint. Paste that below, then submit. Keep this window open until then: closing it throws this key away.",
+        "data": {
+          "fingerprint": "Host key fingerprint printed by the command"
+        },
+        "data_description": {
+          "fingerprint": "A line such as ssh-ed25519 SHA256:... You may paste all the lines the command printed. Only a hub with this host key is trusted."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Trust the hub again",
+        "description": "Home Assistant stopped asking the hub at {host}. The pinned host key is `{host_key}`.\n\n**If the host key changed** and you didn't expect that, someone may be answering in the hub's place. Ask the hub itself what its host key is, with `ssh-keygen -lf` on its public host key (for the hub's container: `docker compose exec hub ssh-keygen -lf /var/lib/omabook-hub/ssh/ssh_host_ed25519_key.pub`). Paste that fingerprint only if you know why the key changed.\n\n**If the key was refused**, add Home Assistant again on a linked computer, with your library's name, and with `--titles` if you want titles (the command sets both anew):\n\n```\nomabook hub observer add \"{public_key}\" --library Books\n```\n\nThen submit, with the field empty if the host key stayed the same.",
+        "data": {
+          "fingerprint": "New host key fingerprint (empty keeps the pinned one)"
+        },
+        "data_description": {
+          "fingerprint": "Fill in only when the hub's host key changed: its new fingerprint, as the hub itself or omabook hub observer add shows it."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the hub's address",
+        "description": "Home Assistant keeps its key. The hub at the new address must show the pinned host key `{host_key}`, unless you paste another fingerprint printed by `omabook hub observer add`.\n\nHome Assistant's public key:\n\n```\n{public_key}\n```",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "username": "User",
+          "fingerprint": "New host key fingerprint (empty keeps the pinned one)"
+        },
+        "data_description": {
+          "host": "The hub's host name or IP address.",
+          "port": "2222 for the hub's container, usually 22 for a hub on your own ssh server.",
+          "username": "The user the hub runs as: omabook in the container.",
+          "fingerprint": "Fill in only when the hub's host key changed: its new fingerprint, as the hub itself or omabook hub observer add shows it."
+        }
+      }
+    },
+    "error": {
+      "bad_answer": "The server didn't answer with an Omabook report. Check that the address, port and user are the hub's.",
+      "bad_input": "The hub didn't receive the request in time or didn't accept it. Try again.",
+      "busy": "The hub is answering this key already. Try again in a minute.",
+      "cannot_connect": "Can't connect to an ssh server there. Check the address, the port and that the hub is running.",
+      "host_key_changed": "The hub's host key changed.",
+      "host_key_mismatch": "The server's host key doesn't have that fingerprint, so nothing was sent to it. Check the address and the fingerprint.",
+      "invalid_fingerprint": "No fingerprint found. It starts with SHA256: and has 43 characters after that.",
+      "invalid_host": "Enter a host name or IP address, without a user, port or path.",
+      "invalid_username": "Enter the user's name, without spaces.",
+      "key_refused": "The hub's ssh server refused Home Assistant's key. Add it with omabook hub observer add. A hub whose ssh lets clients in without keys (Tailscale SSH) takes no observer.",
+      "newer_report": "The hub sends a newer report than this integration reads. Update the integration.",
+      "not_an_observer": "The hub doesn't know this key as an observer (any more). Add it with omabook hub observer add.",
+      "only_report": "The hub refused what was asked of its ssh. Check that this key was added as an observer and has no other use.",
+      "own_fingerprint": "That is the fingerprint of Home Assistant's own key. Paste the host key fingerprint, printed further down.",
+      "refused": "The hub refused to answer. Update this integration and the hub.",
+      "too_often": "The hub was asked too often. Try again in a minute.",
+      "unavailable": "The hub couldn't make its report. Check the hub and try again."
+    },
+    "abort": {
+      "already_configured": "This hub is already set up.",
+      "reauth_successful": "The hub is trusted again.",
+      "reconfigure_successful": "The hub's address is saved."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Minutes between reports"
+        },
+        "data_description": {
+          "scan_interval": "From 1 to 60. The hub's figures can be 30 seconds old."
+        }
+      }
+    }
+  },
+  "issues": {
+    "newer_report": {
+      "title": "Update the Omabook integration",
+      "description": "The hub sends report version {version}; this integration reads version {known}. Its entities are unavailable until the integration is updated."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "hub_status": {
+        "name": "Hub status",
+        "state": {
+          "running": "Running",
+          "down": "Down",
+          "not-answering": "Not answering",
+          "other": "Other"
+        }
+      },
+      "hub_version": {
+        "name": "Hub version"
+      },
+      "report_time": {
+        "name": "Report time"
+      },
+      "work_state": {
+        "name": "Background work",
+        "state": {
+          "idle": "Idle",
+          "running": "Running",
+          "unavailable": "No model available",
+          "other": "Other"
+        }
+      },
+      "work_progress": {
+        "name": "Work progress"
+      },
+      "books_waiting": {
+        "name": "Books waiting"
+      },
+      "recent_failures": {
+        "name": "Recent failures"
+      },
+      "last_snapshot": {
+        "name": "Last snapshot"
+      },
+      "current_book": {
+        "name": "Current book"
+      },
+      "reading_progress": {
+        "name": "Reading progress"
+      },
+      "last_read": {
+        "name": "Last read"
+      },
+      "books_being_read": {
+        "name": "Books being read"
+      },
+      "reading_time_today": {
+        "name": "Reading time today"
+      },
+      "reading_time_year": {
+        "name": "Reading time this year"
+      },
+      "reading_streak": {
+        "name": "Reading streak"
+      },
+      "longest_reading_streak": {
+        "name": "Longest reading streak"
+      },
+      "books_finished_year": {
+        "name": "Books finished this year"
+      },
+      "reading_goal": {
+        "name": "Reading goal progress"
+      }
+    },
+    "binary_sensor": {
+      "backup_problem": {
+        "name": "Backup problem"
+      },
+      "backups_set_up": {
+        "name": "Backups set up"
+      }
+    },
+    "image": {
+      "current_cover": {
+        "name": "Current cover"
+      }
+    }
+  }
+}

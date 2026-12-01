@@ -1,0 +1,19 @@
+{
+  "domain": "omabook",
+  "name": "Omabook",
+  "codeowners": [
+    "@jellespijker"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/jellespijker/omabook-homeassistant",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/jellespijker/omabook-homeassistant/issues",
+  "loggers": [
+    "asyncssh"
+  ],
+  "requirements": [
+    "asyncssh>=2.24.0"
+  ],
+  "version": "1.0.0"
+}

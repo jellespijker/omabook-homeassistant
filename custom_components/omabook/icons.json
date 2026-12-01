@@ -1,0 +1,59 @@
+{
+  "entity": {
+    "sensor": {
+      "hub_status": {
+        "default": "mdi:server"
+      },
+      "hub_version": {
+        "default": "mdi:tag-outline"
+      },
+      "work_state": {
+        "default": "mdi:cog-sync"
+      },
+      "work_progress": {
+        "default": "mdi:progress-wrench"
+      },
+      "books_waiting": {
+        "default": "mdi:book-clock"
+      },
+      "recent_failures": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "last_snapshot": {
+        "default": "mdi:backup-restore"
+      },
+      "current_book": {
+        "default": "mdi:book-open-variant"
+      },
+      "reading_progress": {
+        "default": "mdi:book-open-page-variant"
+      },
+      "books_being_read": {
+        "default": "mdi:bookshelf"
+      },
+      "reading_time_today": {
+        "default": "mdi:timer-outline"
+      },
+      "reading_time_year": {
+        "default": "mdi:timer-sand"
+      },
+      "reading_streak": {
+        "default": "mdi:fire"
+      },
+      "longest_reading_streak": {
+        "default": "mdi:trophy-outline"
+      },
+      "books_finished_year": {
+        "default": "mdi:book-check"
+      },
+      "reading_goal": {
+        "default": "mdi:target"
+      }
+    },
+    "binary_sensor": {
+      "backups_set_up": {
+        "default": "mdi:backup-restore"
+      }
+    }
+  }
+}
